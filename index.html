@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Paprint — Your Everyday Printing Shop</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --surface-soft: #fff5f5;
+      --surface-gray: #fafafa;
+      --primary-red: #d92638;
+      --primary-red-hover: #b81d2d;
+      --accent-red-light: #ffe3e6;
+      --border-light: #e8e2e3;
+      --text-dark: #1f1a1b;
+      --text-muted: #5c5355;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    header {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--primary-red); }
+    nav { display: flex; gap: 24px; }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover { color: var(--primary-red); }
+
+    .hero {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 72px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-red);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.3rem);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 22px;
+    }
+
+    h1 em { font-style: italic; color: var(--primary-red); }
+
+    .description {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 34px;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--primary-red);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 34px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 38, 56, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--primary-red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(217, 38, 56, 0.32);
+    }
+
+    .helper-text { margin-top: 14px; font-size: 0.85rem; color: var(--text-muted); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .circle-outer {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 10px solid var(--accent-red-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(217, 38, 56, 0.08);
+    }
+
+    .circle-outer img { width: 100%; height: 100%; object-fit: contain; }
+
+    .floating-card {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid var(--accent-red-light);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 195px;
+    }
+
+    .floating-card span { color: var(--primary-red); font-size: 1.1rem; }
+    .card-top { top: 12px; right: -10px; }
+    .card-bottom { bottom: 12px; left: -10px; }
+
+    .sparkle { position: absolute; color: var(--primary-red); font-size: 1.3rem; opacity: 0.7; }
+    .sparkle-1 { top: 24px; left: 32px; }
+    .sparkle-2 { bottom: 28px; right: 24px; }
+
+    .order-section {
+      background-color: var(--surface-gray);
+      border-top: 1px solid var(--border-light);
+      padding: 72px 24px;
+    }
+
+    .order-container { max-width: 1120px; margin: 0 auto; }
+    .section-header { margin-bottom: 36px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--text-dark); margin-bottom: 8px; }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .form-card, .summary-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary-red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 20px; color: var(--text-dark); }
+    .step-divider { border: 0; border-top: 1px solid var(--border-light); margin: 32px 0; }
+
+    .upload-zone {
+      border: 2px dashed #e2b8bd;
+      background-color: var(--surface-soft);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      margin-bottom: 24px;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover { border-color: var(--primary-red); background-color: #ffecef; }
+    .upload-icon { font-size: 2rem; color: var(--primary-red); margin-bottom: 8px; }
+    .upload-zone p { font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .upload-zone small { color: var(--text-muted); font-size: 0.82rem; display: block; }
+    .file-selected-name { margin-top: 12px; font-size: 0.88rem; font-weight: 600; color: var(--primary-red); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; }
+
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: #ffffff;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-red); }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .pill-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pill-option input { display: none; }
+
+    .pill-option span {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-option input:checked + span {
+      background-color: var(--surface-soft);
+      border-color: var(--primary-red);
+      color: var(--primary-red);
+    }
+
+    .summary-card { position: sticky; top: 24px; }
+    .summary-card h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-light); }
+
+    .summary-item { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-size: 0.9rem; }
+    .summary-label { color: var(--text-muted); }
+    .summary-value { font-weight: 600; color: var(--text-dark); text-align: right; word-break: break-word; }
+
+    .summary-total { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+    .summary-total .summary-label { font-weight: 600; color: var(--text-dark); }
+    .price-badge { background: var(--surface-soft); color: var(--primary-red); font-weight: 700; font-size: 0.85rem; padding: 6px 12px; border-radius: 8px; }
+
+    .submit-btn { width: 100%; margin-top: 24px; justify-content: center; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .status-message { margin-top: 16px; padding: 14px; border-radius: 10px; font-size: 0.9rem; display: none; text-align: center; }
+    .status-success { background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status-error { background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    footer { text-align: center; padding: 24px; font-size: 0.85rem; color: var(--text-muted); background: #ffffff; border-top: 1px solid var(--border-light); }
+    footer span { color: var(--primary-red); }
+
+    @media (max-width: 860px) {
+```html
+<body>
+
+  <header>
+    <a href="#" class="brand">bella paprint<span>.</span></a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#order">Order Now</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Your Everyday Printing Shop</p>
+      <h1>Little files.<br><em>Big<br>possibilities.</em></h1>
+      <p class="description">
+        Your one-stop destination for printing, personalization, and creative essentials. We combine quality service and convenience to meet your everyday printing needs.
+      </p>
+      <a href="#order" class="cta-button">Upload File &amp; Print Now &rarr;</a>
+      <p class="helper-text">Simply upload your files and let us take care of the printing!</p>
+    </div>
+
+    <div class="hero-visual">
+      <span class="sparkle sparkle-1">&#10022;</span>
+      <span class="sparkle sparkle-2">&#10022;</span>
+      <div class="circle-outer">
+        <img src="logo.png" alt="Bella Paprint Logo">
+      </div>
+      <div class="floating-card card-top"><span>&#10047;</span> Made for your everyday moments</div>
+      <div class="floating-card card-bottom"><span>&#9825;</span> A little print, a lot of joy.</div>
+    </div>
+  </section>
+
+  <section id="order" class="order-section">
+    <div class="order-container">
+      <div class="section-header">
+        <h2>Start Your Print Order</h2>
+        <p>Upload your file, choose your print preferences, and we will confirm your total right away.</p>
+      </div>
+
+      <form id="printOrderForm" class="order-grid">
+        <div class="form-card">
+          <span class="step-badge">Step 01</span>
+          <h3 class="step-title">Upload File &amp; Print Options</h3>
+
+          <div id="dropZone" class="upload-zone">
+            <div class="upload-icon">&#8679;</div>
+            <p>Click to choose a file or drag &amp; drop here</p>
+            <small>Supports PDF, DOCX, JPG, PNG, ZIP (Max 25MB)</small>
+            <div id="fileNameDisplay" class="file-selected-name">No file selected yet</div>
+            <input type="file" id="fileInput" hidden required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paperSize">Paper Size / Format</label>
+              <select id="paperSize">
+                <option value="A4">A4 (Standard)</option>
+                <option value="Short / Letter">Short / Letter (8.5" x 11")</option>
+                <option value="Long / Legal">Long / Legal (8.5" x 13")</option>
+                <option value="4R Photo Print">4R Photo Print (4" x 6")</option>
+                <option value="Sticker Sheet (A4)">Sticker Sheet (A4)</option>
+                <option value="Custom / Other">Custom / Other (Specify in notes)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="colorMode">Print Color</label>
+              <select id="colorMode">
+                <option value="Full Color">Full Color</option>
+                <option value="Black & White">Black &amp; White</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paperType">Paper / Finish Type</label>
+              <select id="paperType">
+                <option value="Standard Bond Paper (80gsm)">Standard Bond Paper (80gsm)</option>
+                <option value="Glossy Photo Paper">Glossy Photo Paper</option>
+                <option value="Matte / Satin Paper">Matte / Satin Paper</option>
+                <option value="Cardstock / Vellum Board">Cardstock / Vellum Board</option>
+                <option value="Vinyl Sticker">Vinyl Sticker</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="copies">Number of Copies</label>
+              <input type="number" id="copies" value="1" min="1" max="500" required>
+            </div>
+          </div>
+
+          <hr class="step-divider">
+
+          <span class="step-badge">Step 02</span>
+          <h3 class="step-title">Your Contact &amp; Claiming Details</h3>
+
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g. Maria Clara" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mobileNumber">Mobile / Viber Number *</label>
+              <input type="tel" id="mobileNumber" placeholder="e.g. 0917 123 4567" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="e.g. maria@email.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How would you like to receive your order?</label>
+            <div class="pill-group">
+              <label class="pill-option">
+                <input type="radio" name="deliveryMethod" value="Store Pickup" checked>
+                <span>Store Pickup</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="deliveryMethod" value="Delivery (Lalamove / Grab)">
+                <span>Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Special Instructions / Delivery Address</label>
+            <textarea id="notes" placeholder="Add page numbers to print, borderless option, or your delivery address..."></textarea>
+          </div>
+        </div>
+
+        <aside class="summary-card">
+          <h3>Order Summary</h3>
+          <div class="summary-item"><span class="summary-label">File</span><span id="sumFile" class="summary-value">None selected</span></div>
+          <div class="summary-item"><span class="summary-label">Size</span><span id="sumSize" class="summary-value">A4</span></div>
+          <div class="summary-item"><span class="summary-label">Color</span><span id="sumColor" class="summary-value">Full Color</span></div>
+          <div class="summary-item"><span class="summary-label">Paper</span><span id="sumPaper" class="summary-value">Standard Bond Paper (80gsm)</span></div>
+          <div class="summary-item"><span class="summary-label">Copies</span><span id="sumCopies" class="summary-value">1</span></div>
+          <div class="summary-item"><span class="summary-label">Method</span><span id="sumMethod" class="summary-value">Store Pickup</span></div>
+
+          <div class="summary-total">
+            <span class="summary-label">Estimated Total</span>
+            <span class="price-badge">To be confirmed</span>
+          </div>
+
+          <button type="submit" id="submitBtn" class="cta-button submit-btn">Submit Print Order &rarr;</button>
+          <div id="statusMessage" class="status-message"></div>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <footer>Made with <span>&hearts;</span> by Bella Paprint</footer>
+ <script>
+    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const sumFile = document.getElementById('sumFile');
+
+    const paperSize = document.getElementById('paperSize');
+    const colorMode = document.getElementById('colorMode');
+    const paperType = document.getElementById('paperType');
+    const copies = document.getElementById('copies');
+    const deliveryRadios = document.querySelectorAll('input[name="deliveryMethod"]');
+
+    paperSize.addEventListener('change', () => document.getElementById('sumSize').textContent = paperSize.value);
+    colorMode.addEventListener('change', () => document.getElementById('sumColor').textContent = colorMode.value);
+    paperType.addEventListener('change', () => document.getElementById('sumPaper').textContent = paperType.value);
+    copies.addEventListener('input', () => document.getElementById('sumCopies').textContent = copies.value || '1');
+    deliveryRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.checked) document.getElementById('sumMethod').textContent = radio.value;
+      });
+    });
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        updateFileName();
+      }
+    });
+
+    fileInput.addEventListener('change', updateFileName);
+
+    function updateFileName() {
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        if (file.size > 25 * 1024 * 1024) {
+          alert("File is larger than 25MB. Please upload a smaller file or share a Google Drive link in the notes.");
+          fileInput.value = "";
+          fileNameDisplay.textContent = "No file selected yet";
+          sumFile.textContent = "None selected";
+          return;
+        }
+        fileNameDisplay.textContent = "Selected: " + file.name;
+        sumFile.textContent = file.name;
+      }
+    }
+
+    const form = document.getElementById('printOrderForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMessage = document.getElementById('statusMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbxEJKK5zeCCHpCDhEkKOdA4FQKmTR71FoiWBiUwxOL79K_3ohKrQqZ3yubUT8alPeWsYA/exec") {
+        showStatus("Setup incomplete: Please paste your Google Apps Script Web App URL into index.html first.", "error");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      if (!file) {
+        showStatus("Please select a file to upload first.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Uploading file & sending order...";
+      statusMessage.style.display = "none";
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const base64Data = event.target.result.split(',')[1];
+        const selectedDelivery = document.querySelector('input[name="deliveryMethod"]:checked').value;
+
+        const payload = {
+          fullName: document.getElementById('fullName').value,
+          mobileNumber: document.getElementById('mobileNumber').value,
+          email: document.getElementById('email').value,
+          deliveryMethod: selectedDelivery,
+          printDetails: `${paperSize.value} | ${colorMode.value} | ${paperType.value} | ${copies.value} copy/copies`,
+          notes: document.getElementById('notes').value,
+          fileName: file.name,
+          mimeType: file.type,
+          fileData: base64Data
+        };
+
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(res => res.json())
+        .then(response => {
+          if (response.status === "success") {
+            showStatus("Order received! Thank you—we will text or email your total quote shortly.", "success");
+            form.reset();
+            fileNameDisplay.textContent = "No file selected yet";
+            sumFile.textContent = "None selected";
+            document.getElementById('sumSize').textContent = "A4";
+            document.getElementById('sumColor').textContent = "Full Color";
+            document.getElementById('sumPaper').textContent = "Standard Bond Paper (80gsm)";
+            document.getElementById('sumCopies').textContent = "1";
+            document.getElementById('sumMethod').textContent = "Store Pickup";
+          } else {
+            showStatus("Something went wrong: " + response.message, "error");
+          }
+        })
+        .catch(() => showStatus("Network error while sending order. Please try again.", "error"))
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = "Submit Print Order &rarr;";
+        });
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    function showStatus(msg, type) {
+      statusMessage.textContent = msg;
+      statusMessage.className = "status-message " + (type === "success" ? "status-success" : "status-error");
+      statusMessage.style.display = "block";
+    }
+  </script>
+</body>
+</html>
