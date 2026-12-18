@@ -1,521 +1,296 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff1f4">
-  <title>Bella Paprint | Little Files. Big Possibilities.</title>
-
+  <title>Bella Paprint — Your Everyday Printing Shop</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    /* =========================
-       BELLA PAPRINT WEBSITE
-    ========================== */
-
     :root {
-      --pink-bg: #fff1f4;
-      --pink-light: #ffe3ea;
-      --pink: #e98da7;
-      --pink-dark: #d87594;
-      --text: #49363d;
-      --muted: #806b72;
-      --white: #ffffff;
+      --bg-color: #ffffff;
+      --surface-soft: #fff5f5;
+      --primary-red: #d92638;
+      --primary-red-hover: #b81d2d;
+      --accent-red-light: #ffe3e6;
+      --text-dark: #1f1a1b;
+      --text-muted: #5c5355;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--pink-bg);
-      color: var(--text);
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow-x: hidden;
     }
 
-    /* NAVIGATION */
-
+    /* Header */
     header {
+      max-width: 1120px;
       width: 100%;
-      padding: 25px 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      z-index: 10;
-    }
-
-    .brand-name {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: -1px;
-      color: var(--text);
-    }
-
-    .brand-name span {
-      color: var(--pink-dark);
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: color 0.3s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--pink-dark);
-    }
-
-    /* HERO SECTION */
-
-    .hero {
-      max-width: 1440px;
-      min-height: 78vh;
       margin: 0 auto;
-      padding: 55px 10% 90px;
+      padding: 28px 24px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 70px;
+      align-items: center;
     }
 
-    .hero-content {
-      flex: 1;
-      max-width: 570px;
-      animation: fadeIn 1s ease both;
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--primary-red);
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary-red);
+    }
+
+    /* Main Hero Section */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 60px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
     }
 
     .eyebrow {
-      display: inline-block;
-      color: var(--pink-dark);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 25px;
+      color: var(--primary-red);
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(48px, 6vw, 76px);
-      font-weight: normal;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.3rem);
       line-height: 1.08;
-      letter-spacing: -2.5px;
-      color: var(--text);
-      margin-bottom: 25px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 24px;
     }
 
-    h1 span {
-      color: var(--pink-dark);
+    h1 em {
       font-style: italic;
+      color: var(--primary-red);
     }
 
     .description {
-      max-width: 455px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.9;
-      margin-bottom: 35px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 36px;
     }
 
-    /* UPLOAD BUTTON */
-
-    .upload-button {
+    .cta-button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: var(--pink);
-      color: var(--white);
+      gap: 10px;
+      background-color: var(--primary-red);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 34px;
+      border-radius: 999px;
       text-decoration: none;
-      padding: 18px 30px;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: bold;
-      letter-spacing: 0.3px;
-      box-shadow: 0 10px 25px rgba(217, 117, 148, 0.22);
-      transition: all 0.3s ease;
+      box-shadow: 0 10px 24px rgba(217, 38, 56, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .upload-button:hover {
-      background: var(--pink-dark);
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(217, 117, 148, 0.3);
+    .cta-button:hover {
+      background-color: var(--primary-red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(217, 38, 56, 0.32);
     }
 
-    .upload-button .arrow {
-      font-size: 19px;
-      transition: transform 0.3s ease;
+    .helper-text {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    .upload-button:hover .arrow {
-      transform: translateX(5px);
-    }
-
-    .small-note {
-      margin-top: 18px;
-      color: #a18b92;
-      font-size: 12px;
-      letter-spacing: 0.3px;
-    }
-
-    /* RIGHT IMAGE AREA */
-
+    /* Right Side Visual */
     .hero-visual {
-      flex: 1;
-      min-width: 350px;
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
-      animation: fadeIn 1.2s ease both;
+      padding: 20px;
     }
 
-    .circle-frame {
-      width: min(390px, 32vw);
-      height: min(390px, 32vw);
-      min-width: 310px;
-      min-height: 310px;
+    .circle-outer {
+      width: 340px;
+      height: 340px;
       border-radius: 50%;
-      background: #f8d8e1;
-      border: 12px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 20px 60px rgba(169, 104, 125, 0.13);
+      background: var(--surface-soft);
+      border: 10px solid var(--accent-red-light);
       display: flex;
-      align-items: center;
       justify-content: center;
-      overflow: hidden;
-      position: relative;
+      align-items: center;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(217, 38, 56, 0.08);
     }
 
-    .circle-frame img {
+    .circle-outer img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      display: block;
-      padding: 12px;
-      border-radius: 50%;
     }
 
-    /* FLOATING BADGES */
-
-    .floating-badge {
+    .floating-card {
       position: absolute;
-      background: var(--white);
-      border-radius: 18px;
-      padding: 14px 19px;
-      box-shadow: 0 12px 30px rgba(110, 75, 88, 0.12);
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 14px;
-      line-height: 1.4;
-      z-index: 2;
+      background: #ffffff;
+      border: 1px solid var(--accent-red-light);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 195px;
     }
 
-    .badge-one {
-      top: 55px;
-      right: -30px;
-      transform: rotate(4deg);
+    .floating-card span {
+      color: var(--primary-red);
+      font-size: 1.1rem;
     }
 
-    .badge-two {
-      bottom: 55px;
-      left: -40px;
-      transform: rotate(-4deg);
+    .card-top {
+      top: 12px;
+      right: -10px;
     }
 
-    .badge-icon {
-      display: inline-block;
-      color: var(--pink-dark);
-      margin-right: 5px;
+    .card-bottom {
+      bottom: 12px;
+      left: -10px;
     }
-
-    /* DECORATIVE DETAILS */
 
     .sparkle {
       position: absolute;
-      color: var(--pink-dark);
-      font-size: 26px;
-      opacity: 0.8;
+      color: var(--primary-red);
+      font-size: 1.3rem;
+      opacity: 0.7;
     }
 
-    .sparkle-one {
-      top: 25px;
-      left: 30px;
-    }
+    .sparkle-1 { top: 24px; left: 32px; }
+    .sparkle-2 { bottom: 28px; right: 24px; }
 
-    .sparkle-two {
-      bottom: 20px;
-      right: 15px;
-      font-size: 35px;
-    }
-
-    /* BOTTOM MESSAGE */
-
-    .bottom-message {
+    /* Footer */
+    footer {
       text-align: center;
-      padding: 25px 20px 35px;
-      color: #a18b92;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 14px;
-      letter-spacing: 1px;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid #f3f0f0;
     }
 
-    .bottom-message span {
-      color: var(--pink-dark);
+    footer span {
+      color: var(--primary-red);
     }
 
-    /* ANIMATION */
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* TABLET */
-
-    @media (max-width: 900px) {
-      .hero {
-        gap: 35px;
-        padding-left: 7%;
-        padding-right: 7%;
-      }
-
-      .hero-visual {
-        min-width: 290px;
-      }
-
-      .circle-frame {
-        width: 310px;
-        height: 310px;
-        min-width: 280px;
-        min-height: 280px;
-      }
-
-      .badge-one {
-        right: -12px;
-      }
-
-      .badge-two {
-        left: -15px;
-      }
-
-      h1 {
-        font-size: 55px;
-      }
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 650px) {
-      header {
-        padding: 22px 7%;
-      }
-
-      .brand-name {
-        font-size: 23px;
-      }
-
-      .nav-link {
-        font-size: 11px;
-      }
-
-      .hero {
-        min-height: auto;
-        flex-direction: column;
+    /* Mobile Responsiveness */
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
         text-align: center;
-        padding: 50px 7% 65px;
-        gap: 55px;
-      }
-
-      .hero-content {
-        order: 1;
-      }
-
-      .hero-visual {
-        order: 2;
-        min-width: 0;
-        width: 100%;
-      }
-
-      h1 {
-        font-size: clamp(45px, 12vw, 60px);
-        letter-spacing: -1.8px;
+        gap: 40px;
       }
 
       .description {
         margin-left: auto;
         margin-right: auto;
-        font-size: 14px;
       }
 
-      .upload-button {
-        padding: 17px 25px;
-        font-size: 13px;
+      .circle-outer {
+        width: 280px;
+        height: 280px;
       }
 
-      .circle-frame {
-        width: 290px;
-        height: 290px;
-        min-width: 290px;
-        min-height: 290px;
-      }
-
-      .floating-badge {
-        font-size: 12px;
-        padding: 11px 14px;
-      }
-
-      .badge-one {
-        top: 15px;
-        right: -5px;
-      }
-
-      .badge-two {
-        bottom: 20px;
-        left: -5px;
-      }
-
-      .sparkle-one {
-        top: 0;
-        left: 15px;
-      }
-
-      .sparkle-two {
-        bottom: 0;
-        right: 10px;
-      }
-
-      .bottom-message {
-        font-size: 12px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .circle-frame {
-        width: 250px;
-        height: 250px;
-        min-width: 250px;
-        min-height: 250px;
-      }
-
-      .floating-badge {
-        font-size: 11px;
-        padding: 9px 11px;
-      }
-
-      .badge-one {
-        right: -8px;
-      }
-
-      .badge-two {
-        left: -8px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      .card-top { right: 0; top: 0; }
+      .card-bottom { left: 0; bottom: 0; }
     }
   </style>
 </head>
-
 <body>
 
-  <!-- NAVIGATION -->
   <header>
-    <div class="brand-name">bella <span>paprint</span>.</div>
-    <a href="#home" class="nav-link">Home</a>
+    <a href="#" class="brand">bella paprint<span>.</span></a>
+    <nav>
+      <a href="#">Home</a>
+    </nav>
   </header>
 
-  <!-- HERO SECTION -->
-  <main class="hero" id="home">
-
-    <!-- LEFT CONTENT -->
-    <section class="hero-content">
-
-      <p class="eyebrow">Your little printing corner</p>
-
-      <h1>
-        Little files.<br>
-        <span>Big possibilities.</span>
-      </h1>
-
+  <main>
+    <section>
+      <p class="eyebrow">Your Everyday Printing Shop</p>
+      <h1>Little files.<br><em>Big<br>possibilities.</em></h1>
       <p class="description">
-        From everyday documents to personalized keepsakes,
-        we're here to bring your ideas to life, one print at a time.
-        Easy, convenient, and made with a little extra love.
+        Your one-stop destination for printing, personalization, and creative essentials. We combine quality service and convenience to meet your everyday printing needs.
       </p>
-
-      <a
-        href="[PASTE YOUR GOOGLE FORM LINK HERE]"
-        class="upload-button"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Upload File &amp; Print Now
-        <span class="arrow">→</span>
+      <!-- REPLACE THE # BELOW WITH YOUR GOOGLE FORM LINK -->
+      <a href="https://docs.google.com/spreadsheets/d/16uOUmmGIIdosHZdvpYZYQsbaljlZq8m2CyqajsCpKCk/edit?resourcekey=&gid=590186355#gid=590186355" target="_blank" rel="noopener" class="cta-button">
+        Upload File &amp; Print Now &rarr;
       </a>
-
-      <p class="small-note">
-        Simply upload your files and let us take care of the printing!
-      </p>
-
+      <p class="helper-text">Simply upload your files and let us take care of the printing!</p>
     </section>
 
-    <!-- RIGHT IMAGE -->
     <section class="hero-visual">
+      <span class="sparkle sparkle-1">&#10022;</span>
+      <span class="sparkle sparkle-2">&#10022;</span>
 
-      <span class="sparkle sparkle-one">✦</span>
-      <span class="sparkle sparkle-two">✧</span>
-
-      <div class="circle-frame">
-        <img src="logo.png" alt="Bella Paprint logo">
+      <div class="circle-outer">
+        <img src="logo.png" alt="Bella Paprint Logo">
       </div>
 
-      <!-- FLOATING BADGE 1 -->
-      <div class="floating-badge badge-one">
-        <span class="badge-icon">✿</span>
-        Made for your<br>
-        everyday moments
+      <div class="floating-card card-top">
+        <span>&#10047;</span> Made for your everyday moments
       </div>
 
-      <!-- FLOATING BADGE 2 -->
-      <div class="floating-badge badge-two">
-        <span class="badge-icon">♡</span>
-        A little print,<br>
-        a lot of joy.
+      <div class="floating-card card-bottom">
+        <span>&#9825;</span> A little print, a lot of joy.
       </div>
-
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bottom-message">
-    Made with <span>♥</span> by Bella Paprint
+  <footer>
+    Made with <span>&hearts;</span> by Bella Paprint
   </footer>
 
 </body>
