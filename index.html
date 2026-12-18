@@ -297,8 +297,7 @@
     footer { text-align: center; padding: 24px; font-size: 0.85rem; color: var(--text-muted); background: #ffffff; border-top: 1px solid var(--border-light); }
     footer span { color: var(--primary-red); }
 
-    @media (max-width: 860px) {
-```html
+    @media (max-width: 860px) {```html
 <body>
 
   <header>
@@ -454,9 +453,8 @@
     </div>
   </section>
 
-  <footer>Made with <span>&hearts;</span> by Bella Paprint</footer>
- <script>
-    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  <footer>Made with <span>&hearts;</span> by Bella Paprint</footer><script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEJKK5zeCCHpCDhEkKOdA4FQKmTR71FoiWBiUwxOL79K_3ohKrQqZ3yubUT8alPeWsYA/exec";
 
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
@@ -515,7 +513,7 @@
     form.addEventListener('submit', function(e) {
       e.preventDefault();
 
-      if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbxEJKK5zeCCHpCDhEkKOdA4FQKmTR71FoiWBiUwxOL79K_3ohKrQqZ3yubUT8alPeWsYA/exec") {
+      if (SCRIPT_URL === "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
         showStatus("Setup incomplete: Please paste your Google Apps Script Web App URL into index.html first.", "error");
         return;
       }
